@@ -21,11 +21,17 @@ public class ZombieAI : MonoBehaviour
 
     private Animator anim;
 
+    public AudioClip detectSound;
+
+    private AudioSource audioSource;
+    private bool hasPlayedDetectSound = false;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         agent.speed = patrolSpeed;
         anim = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
 
         if (patrolPoints.Length > 0)
         {
@@ -38,12 +44,17 @@ public class ZombieAI : MonoBehaviour
         float distanceToPlayer =
             Vector3.Distance(transform.position, player.position);
 
-        // Drive animations
+        // animations
         anim.SetFloat("Speed", agent.velocity.magnitude);
 
-        // Detect player
+        // when the zombie detect player
         if (distanceToPlayer < detectionRange)
         {
+            if (!chasingPlayer && detectSound != null && audioSource != null)
+            {
+                audioSource.PlayOneShot(detectSound);
+            }
+
             chasingPlayer = true;
             loseSightTimer = 0f;
         }
@@ -62,7 +73,7 @@ public class ZombieAI : MonoBehaviour
             }
         }
 
-        // Chase player
+        // chases player
         if (chasingPlayer)
         {
             agent.speed = chaseSpeed;
@@ -83,7 +94,7 @@ public class ZombieAI : MonoBehaviour
             return;
         }
 
-        // Patrol
+        // patrol
         agent.speed = patrolSpeed;
 
         if (!agent.pathPending && agent.remainingDistance < 0.5f)

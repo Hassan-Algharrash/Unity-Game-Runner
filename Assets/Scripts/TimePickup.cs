@@ -1,8 +1,11 @@
 using UnityEngine;
 
 public class TimePickup : MonoBehaviour
+
 {
     public float bonusTime = 10f;
+
+    public AudioClip pickupSound;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -20,6 +23,10 @@ public class TimePickup : MonoBehaviour
                 if (manager != null)
                 {
                     manager.PickupCollected();
+                }
+                if (pickupSound != null)
+                {
+                    AudioSource.PlayClipAtPoint(pickupSound, transform.position);
                 }
 
                 Destroy(gameObject);
