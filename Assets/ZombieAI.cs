@@ -16,11 +16,15 @@ public class ZombieAI : MonoBehaviour
     public float loseSightDuration = 3f;
     private float loseSightTimer = 0f;
 
+    public float patrolSpeed = 1.5f;
+    public float chaseSpeed = 4f;
+
     private Animator anim;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        agent.speed = patrolSpeed;
         anim = GetComponent<Animator>();
 
         if (patrolPoints.Length > 0)
@@ -61,6 +65,8 @@ public class ZombieAI : MonoBehaviour
         // Chase player
         if (chasingPlayer)
         {
+            agent.speed = chaseSpeed;
+
             agent.SetDestination(player.position);
 
             if (distanceToPlayer < attackRange)
@@ -78,6 +84,8 @@ public class ZombieAI : MonoBehaviour
         }
 
         // Patrol
+        agent.speed = patrolSpeed;
+
         if (!agent.pathPending && agent.remainingDistance < 0.5f)
         {
             GoToNextPatrolPoint();
